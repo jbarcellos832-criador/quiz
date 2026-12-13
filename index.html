@@ -439,17 +439,23 @@ body {
         <button type="button" id="result-yt-toggle" class="yt-embed-toggle" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;padding:0;">
         </button>
       </div>
+      <a href="https://wa.me/5551981640024" target="_blank" rel="noopener" id="result-whatsapp-btn" style="display:none;margin-top:1rem;width:100%;background:#25D366;color:#000;font-family:inherit;font-weight:800;font-size:1rem;padding:1rem 1.6rem;border-radius:50px;text-align:center;text-decoration:none;box-shadow:0 4px 24px rgba(37,211,102,.35);">
+        Falar comigo no WhatsApp
+      </a>
     </div>
   </div>
 </div>
 
 <style>
+  #result-whatsapp-btn.show { display: block; animation: waFadeIn .35s ease both; }
+  @keyframes waFadeIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: translateY(0) } }
 </style>
 
 <script>
   (function () {
     var video = document.getElementById('result-video');
     var toggle = document.getElementById('result-yt-toggle');
+    var waBtn = document.getElementById('result-whatsapp-btn');
     // Assinatura única por carregamento, pra impedir o navegador de
     // oferecer "continuar de onde parou" (ele associa isso à URL exata).
     video.src = 'video.mp4?v=' + Date.now();
@@ -462,6 +468,9 @@ body {
         video.currentTime = expected;
       } else {
         expected = video.currentTime;
+      }
+      if (video.duration && (video.duration - video.currentTime) <= 5) {
+        waBtn.classList.add('show');
       }
     });
 
