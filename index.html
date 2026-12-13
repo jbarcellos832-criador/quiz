@@ -438,6 +438,10 @@ body {
         <video id="result-video" playsinline preload="auto" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture></video>
         <button type="button" id="result-yt-toggle" class="yt-embed-toggle" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;padding:0;">
         </button>
+        <button type="button" id="result-replay-overlay" style="display:none;position:absolute;inset:0;width:100%;height:100%;background:#000;border:0;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 8"/></svg>
+          <span style="font-size:.9rem;font-weight:700;">Assistir de novo</span>
+        </button>
       </div>
       <a href="https://wa.me/5551981640024?text=Ol%C3%A1%2C%20acabei%20de%20assistir%20a%20aula%20gratuita%2C%20quero%20fazer%20parte%20do%20projeto%2C%20tenho%20investimento%20para%20o%20fornecedor%2C%20quero%20saber%20mais..." id="result-whatsapp-btn" style="margin-top:1rem;width:100%;background:#25D366;color:#000;font-family:inherit;font-weight:800;font-size:1rem;padding:1rem 1.6rem;border-radius:50px;text-align:center;text-decoration:none;box-shadow:0 4px 24px rgba(37,211,102,.35);">
         Falar comigo no WhatsApp
@@ -478,9 +482,15 @@ body {
     video.addEventListener('play', function () { toggle.classList.add('playing'); });
     video.addEventListener('pause', function () { toggle.classList.remove('playing'); });
 
-    // Ao terminar, volta pro início sozinho e toca de novo, sem precisar
-    // recarregar a página.
+    // Ao terminar, fica preto com um botão de "assistir de novo" — só
+    // reinicia quando a pessoa clicar, assim ela não perde o botão do
+    // WhatsApp que apareceu antes do fim.
+    var replayOverlay = document.getElementById('result-replay-overlay');
     video.addEventListener('ended', function () {
+      replayOverlay.style.display = 'flex';
+    });
+    replayOverlay.addEventListener('click', function () {
+      replayOverlay.style.display = 'none';
       waBtn.classList.remove('show');
       expected = 0;
       video.currentTime = 0;
