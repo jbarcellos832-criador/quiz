@@ -439,7 +439,7 @@ body {
         <button type="button" id="result-yt-toggle" class="yt-embed-toggle" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;padding:0;">
         </button>
       </div>
-      <a href="https://wa.me/5551981640024?text=Ol%C3%A1%2C%20acabei%20de%20assistir%20a%20aula%20gratuita%2C%20quero%20fazer%20parte%20do%20projeto%2C%20tenho%20investimento%20para%20o%20fornecedor%2C%20quero%20saber%20mais..." target="_blank" rel="noopener" id="result-whatsapp-btn" style="display:none;margin-top:1rem;width:100%;background:#25D366;color:#000;font-family:inherit;font-weight:800;font-size:1rem;padding:1rem 1.6rem;border-radius:50px;text-align:center;text-decoration:none;box-shadow:0 4px 24px rgba(37,211,102,.35);">
+      <a href="https://wa.me/5551981640024?text=Ol%C3%A1%2C%20acabei%20de%20assistir%20a%20aula%20gratuita%2C%20quero%20fazer%20parte%20do%20projeto%2C%20tenho%20investimento%20para%20o%20fornecedor%2C%20quero%20saber%20mais..." id="result-whatsapp-btn" style="margin-top:1rem;width:100%;background:#25D366;color:#000;font-family:inherit;font-weight:800;font-size:1rem;padding:1rem 1.6rem;border-radius:50px;text-align:center;text-decoration:none;box-shadow:0 4px 24px rgba(37,211,102,.35);">
         Falar comigo no WhatsApp
       </a>
     </div>
@@ -447,6 +447,7 @@ body {
 </div>
 
 <style>
+  #result-whatsapp-btn { display: none; }
   #result-whatsapp-btn.show { display: block; animation: waFadeIn .35s ease both; }
   @keyframes waFadeIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: translateY(0) } }
 </style>
