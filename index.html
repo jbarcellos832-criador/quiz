@@ -156,7 +156,7 @@ body {
 .opt.selected { border-color: var(--accent); background: rgba(245,197,24,.12) }
 
 /* Notifications */
-.notifs { display: flex; flex-direction: column; gap: 8px }
+.notifs { display: flex; flex-direction: column; gap: 8px; min-height: 212px; }
 .notif {
   display: flex; align-items: center; gap: 12px;
   background: var(--card); border: 1px solid var(--border);
@@ -476,6 +476,15 @@ body {
 
     video.addEventListener('play', function () { toggle.classList.add('playing'); });
     video.addEventListener('pause', function () { toggle.classList.remove('playing'); });
+
+    // Ao terminar, volta pro início sozinho e toca de novo, sem precisar
+    // recarregar a página.
+    video.addEventListener('ended', function () {
+      waBtn.classList.remove('show');
+      expected = 0;
+      video.currentTime = 0;
+      video.play().catch(function () {});
+    });
 
     toggle.addEventListener('click', function () {
       if (video.muted) { video.muted = false; video.play(); return; }
