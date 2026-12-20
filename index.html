@@ -606,8 +606,29 @@ function pick(i) {
   setTimeout(() => {
     if (cur === 3) initPlatformWidget();
     if (cur < Qs.length - 1) { cur++; renderQ(); }
-    else { stopNotifs(); show('s-result'); }
+    else { stopNotifs(); updateWaMessage(); show('s-result'); }
   }, 300);
+}
+
+// Monta a mensagem do WhatsApp com as respostas do diagnóstico
+// (Experiência = Q1, Tempo = Q2, Trava = Q3, Canal = Q4).
+function updateWaMessage() {
+  const naoInformado = 'Não informado';
+  const experiencia = Qs[0].opts[answers[0]] || naoInformado;
+  const tempo = Qs[1].opts[answers[1]] || naoInformado;
+  const trava = Qs[2].opts[answers[2]] || naoInformado;
+  const canal = Qs[3].opts[answers[3]] || naoInformado;
+
+  const msg = 'Olá eu vim da aula gratuita e quero estar no projeto.\n\n' +
+    'Meu diagnóstico:\n' +
+    '. Experiência: ' + experiencia + '\n' +
+    '. Trava: ' + trava + '\n' +
+    '. Canal: ' + canal + '\n' +
+    '. Tempo: ' + tempo + '\n\n' +
+    'Quero começar no projeto';
+
+  const waBtn = document.getElementById('result-whatsapp-btn');
+  if (waBtn) waBtn.href = 'https://wa.me/5551981640024?text=' + encodeURIComponent(msg);
 }
 
 function goBack() {
